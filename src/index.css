@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0B0C0E;
+  --color-charcoal: #131519;
+  --color-graphite: #1A1D23;
+  --color-platinum: #F4F3EF;
+  --color-pewter: #9EA3AE;
+  --color-bronze: #C9A96E;
+  --color-bronze-hover: #D8BA80;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-platinum);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cinemaPanZoomSlow {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes cinemaPushIn {
+  0% {
+    transform: scale(1.03) translate3d(1%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+@keyframes cinemaBlowoutShake {
+  0% {
+    transform: scale(1.06) translate3d(0%, 0%, 0) rotate(0deg);
+  }
+  12% {
+    transform: scale(1.13) translate3d(-1.8%, 1.2%, 0) rotate(-0.8deg);
+  }
+  26% {
+    transform: scale(1.15) translate3d(1.6%, -1.1%, 0) rotate(0.7deg);
+  }
+  42% {
+    transform: scale(1.12) translate3d(-1.1%, 0.7%, 0) rotate(-0.4deg);
+  }
+  65% {
+    transform: scale(1.14) translate3d(0.6%, -0.3%, 0) rotate(0.2deg);
+  }
+  100% {
+    transform: scale(1.16) translate3d(0%, 0%, 0) rotate(0deg);
+  }
+}
+
+@keyframes cinemaWetDrift {
+  0% {
+    transform: scale(1.08) translate3d(2%, 0%, 0) rotate(-0.9deg);
+  }
+  45% {
+    transform: scale(1.13) translate3d(-1.8%, 0.6%, 0) rotate(0.8deg);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-2.8%, -0.4%, 0) rotate(-0.2deg);
+  }
+}
+
+@keyframes cinemaSteadyRecover {
+  0% {
+    transform: scale(1.1) translate3d(-1.2%, 0%, 0) rotate(0.5deg);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 0%, 0) rotate(0deg);
+  }
+}
+
+@keyframes cinemaArriveSettle {
+  0% {
+    transform: scale(1.1) translate3d(-1.4%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes cinemaFlash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  30% {
+    opacity: 0.14;
+  }
+  44% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.anim-pan-zoom-slow {
+  animation: cinemaPanZoomSlow 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.anim-push-in {
+  animation: cinemaPushIn 3.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.anim-blowout-shake {
+  animation: cinemaBlowoutShake 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-wet-drift {
+  animation: cinemaWetDrift 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-steady-recover {
+  animation: cinemaSteadyRecover 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-arrive-settle {
+  animation: cinemaArriveSettle 4.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-blowout-flash {
+  animation: cinemaFlash 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
